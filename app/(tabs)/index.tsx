@@ -5,6 +5,7 @@ import  SearchBar  from "@/components/SearchBar";
 import {useRouter} from "expo-router";
 import { fetchMovies } from "@/services/api";
 import useFetch from "@/services/ useFetch";
+import MovieCard from "@/components/MovieCard";
 
 
 
@@ -37,14 +38,14 @@ export default function Index() {
             resizeMode = "cover"
           />
 
-          {moviesLoading || trendingLoading ? ( 
+          {moviesLoading  ? ( 
             <ActivityIndicator 
                 size = "large"
                 color = "#0000ff"
                 className = "mt-10 self-center"
             />
-          ) : moviesError || trendingLoading ? (
-            <Text>Error: {moviesError?.message || trendingError?.message}</Text>
+          ) : moviesError ? (
+            <Text>Error: {moviesError?.message}</Text>
           ) : (
           <View className = "flex-1 mt-5">
             <SearchBar 
@@ -63,8 +64,23 @@ export default function Index() {
               <FlatList 
                 data = {movies}
                 renderItem = {({ item }) => (
-                  <Text className = "text-white text-sm">{item.title}</Text>
+                  <MovieCard
+                    {...item}
+                  />
                 )}
+
+                keyExtractor={(item) => item.id.toString()}
+
+                numColumns={3}
+                columnWrapperStyle={{
+                  justifyContent: 'flex-start',
+                  gap: 20,
+                  paddingRight: 5,
+                  marginBottom: 10,
+                }}
+
+                className = "mt-2 pb-32"
+                scrollEnabled={false}
               />
             </>
           </View>
