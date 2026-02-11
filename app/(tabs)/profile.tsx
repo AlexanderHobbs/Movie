@@ -4,7 +4,7 @@ import React from 'react'
 const profile = () => {
   return (
     <View>
-      <Text>profile</Text>
+      <Text>Profile where user can save movies, recommend movies to friends, or find movies related to their taste.</Text>
     </View>
   )
 }
